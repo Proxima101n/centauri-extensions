@@ -42,10 +42,17 @@ Settings are stored per source and applied automatically to every episode.
 - Mirror list with automatic domain fallback
 - Auto-detects the live Anikoto/MegaPlay domain
 
+## Release identity
+
+- **Package name:** `com.centauri.anikoto` (custom `packageName` in `src/en/anikoto/build.gradle.kts`)
+- **Displayed version:** `1.0` (custom `versionName`; the internal `code` still tracks upstream: theme `baseVersionCode` 13 + module `versionCode` 3 = 16)
+- **Icon:** Anikoto favicon, generated into `src/en/anikoto/res/mipmap-*/ic_launcher.png`
+- To ship an update: bump `versionCode` (internal update check) and `versionName` (what the app shows).
+
 ## Repository layout
 
 ```
-src/en/anikoto            Extension entry point (theme-based source)
+src/en/anikoto            Extension entry point (package com.centauri.anikoto)
 lib-multisrc/anikototheme Shared Anikoto scraper + settings
 lib/megaplayextractor     MegaPlay stream resolver (encrypted payload)
 lib/playlistutils         HLS/m3u8 helpers

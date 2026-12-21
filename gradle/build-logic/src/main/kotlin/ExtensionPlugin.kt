@@ -139,7 +139,7 @@ class ExtensionPlugin : Plugin<Project> {
             check(libVersion in VALID_LIB_VERSIONS) {
                 "libVersion $libVersion is not supported. Supported versions: $VALID_LIB_VERSIONS"
             }
-            versionCodeProvider.map { "$libVersion.$it" }
+            keiyoushi.versionName.orElse(versionCodeProvider.map { "$libVersion.$it" })
         }
 
         // A legacy className loads a hand-written class, such as a factory; its source { } blocks are then metadata only
@@ -183,6 +183,12 @@ class ExtensionPlugin : Plugin<Project> {
         androidComponents {
             onVariants { variant ->
                 val variantName = variant.name.replaceFirstChar { it.uppercase() }
+
+                // Optional custom applicationId (package name). Read lazily here so the
+                // module's yuzono { packageName = "..." } has already been evaluated.
+                keiyoushi.packageName.orNull?.takeIf { it.isNotBlank() }?.let { pkg ->
+                    variant.applicationId.set(pkg)
+                }
 
                 @Suppress("UnstableApiUsage")
                 val keepRules = variant.sources.keepRules
@@ -245,7 +251,8 @@ class ExtensionPlugin : Plugin<Project> {
                 }
             }
 
-            val packageName = "eu.kanade.tachiyomi.animeextension.$applicationIdSuffix"
+            val packageName = keiyoushi.packageName.orNull?.takeIf { it.isNotBlank() }
+                ?: "eu.kanade.tachiyomi.animeextension.$applicationIdSuffix"
             val sourceInfos = resolvedSources.map { source ->
                 SourceMetadata(
                     id = source.id,

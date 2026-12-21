@@ -14,6 +14,22 @@ abstract class KeiyoushiExtension @Inject constructor(
     abstract val name: Property<String>
     abstract val className: Property<String>
     abstract val versionCode: Property<Int>
+
+    /**
+     * Optional display version (versionName) override, e.g. "1.0".
+     * When unset, versionName defaults to "<libVersion>.<versionCode>".
+     * The Android versionCode is unaffected and still governs updates.
+     */
+    abstract val versionName: Property<String>
+
+    /**
+     * Optional custom applicationId / package name for the extension APK.
+     * When unset, defaults to "eu.kanade.tachiyomi.animeextension.<lang>.<module>".
+     * The @Source class package must match this value so the generated
+     * ExtensionGenerated class resolves from the manifest metadata.
+     */
+    abstract val packageName: Property<String>
+
     abstract val contentWarning: Property<ContentWarning>
     abstract val theme: Property<String>
     abstract val libVersion: Property<String>

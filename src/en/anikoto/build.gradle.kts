@@ -7,6 +7,8 @@ plugins {
 yuzono {
     name = "Anikoto"
     versionCode = 3
+    versionName = "1.0"
+    packageName = "com.centauri.anikoto"
     contentWarning = ContentWarning.MIXED
     libVersion = "16"
     theme = "anikototheme"

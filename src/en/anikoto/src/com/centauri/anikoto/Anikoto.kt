@@ -1,4 +1,4 @@
-package eu.kanade.tachiyomi.animeextension.en.anikoto
+package com.centauri.anikoto
 
 import eu.kanade.tachiyomi.multisrc.anikototheme.AnikotoTheme
 import keiyoushi.annotation.Source
