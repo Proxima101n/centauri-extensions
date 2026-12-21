@@ -1,106 +1,66 @@
+<div align="center">
+
+<img src="assets/repo-icon.png" width="180" alt="Centauri Extensions">
+
 # Centauri Extensions
 
-Self-hosted [Aniyomi](https://github.com/aniyomiorg/aniyomi) extension repository by Proxima101n. Currently ships the **Anikoto**, **Gotaku**, and **Re:ANIME** anime sources, with in-app settings.
+**Your closest star for curated anime sources.**
 
-## Add the repository to Aniyomi
+A small, hand-picked, English-focused anime extension repo for Aniyomi, AniZen and other Aniyomi-based apps.
 
-In Aniyomi: **Settings → Browse → Extension repos → Add repo**, and enter:
+</div>
+
+---
+
+## ✦ Why Centauri?
+
+Proxima Centauri is the closest star to our Sun. This repo follows the same idea: keep what you need close.
+
+- **Curated, not crowded.** A short list of the sources worth using, instead of 230+ to scroll through.
+- **English first.** Picked with English readers and watchers in mind.
+- **Easy to use.** Add the repo, refresh, install what you need, done.
+
+## ✦ Add the repo
+
+1. Open your app and go to the extension repo settings.
+2. Tap **Add** and paste this link:
 
 ```
 https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.min.json
 ```
 
-Then go to **Browse → Anime extensions** and install **Anikoto**, **Gotaku**, or **Re:ANIME**.
-
-Alternatively open this deeplink on your device:
+Or open this deeplink on your device:
 
 ```
 aniyomi://add-repo?url=https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.min.json
 ```
 
-## Extension settings
+3. Open **Extensions**, refresh, and install what you need.
 
-Inside Aniyomi: **Settings → Browse → Anikoto** (or the gear icon next to the source):
+## ✦ Sources
 
-| Setting | Description |
-|---|---|
-| Preferred Title Language | Show titles in romaji / English / native |
-| Preferred Quality | Pick the preferred stream quality (`1080p`, `720p`, …) |
-| Preferred Server | Pick the preferred hoster (Vidstream, HD, VidPlay, …) |
-| Preferred Type | Sub / Dub preference |
-| Score Display Position | Where the score appears in titles |
-| Exclude Servers | Hide specific hosters |
-| Exclude Types | Hide sub/dub/other types |
+| Source | Type | What it connects to |
+|---|---|---|
+| Anikoto | Anime | `anikototv.bz` (+ mirrors) |
+| Gotaku | Anime | `gotaku.to` (+ mirrors) |
+| Re:ANIME | Anime | `reanime.cz`, `reanime.bz`, `reanime.wtf` ([domain index](https://reindex.to/)) |
 
-Settings are stored per source and applied automatically to every episode.
+Each source has its own in-app settings for title language, quality, servers, audio type and more.
 
-Inside Aniyomi: **Settings → Browse → Gotaku** (or the gear icon next to the source):
+## ✦ Requests and bugs
 
-| Setting | Description |
-|---|---|
-| Preferred Type For Latest | Sub / Dub / other preference for the Latest feed |
-| Preferred Title Language | Show titles in romaji / English / native |
-| Preferred Quality | Pick the preferred stream quality |
-| Preferred Server | Pick the preferred hoster |
-| Preferred Audio Type | Sub / Dub preference |
-| Exclude Audio Types | Hide specific audio types |
-| Use Download Servers | Prefer download servers when available |
-| Hide NSFW Entries | Hide NSFW entries from listings |
+Open an issue with your app name and version, the extension version and what went wrong. Please remove any personal or sensitive info from screenshots and logs.
 
-Inside Aniyomi: **Settings → Browse → Re:ANIME** (or the gear icon next to the source):
+New source requests are welcome if they are useful in English.
 
-| Setting | Description |
-|---|---|
-| Preferred Title Language | Show titles in romaji / English / native |
-| Preferred Type For Latest | All / Sub / Dub preference for the Latest feed |
-| Preferred Quality | Pick the preferred stream quality (`1080p`, `720p`, `480p`, `360p`) |
-| Preferred Server | Preferred hoster (`HD-1`, `HD-2`, `H-SUB`, download variants) |
-| Exclude Servers | Hide specific hosters |
-| Preferred Audio Type | Sub / Dub preference |
-| Exclude Audio Types | Hide specific audio types |
-| Include Direct Downloads | Also list direct-download servers |
+## ✦ Disclaimer
 
-## Features
+Centauri Extensions hosts no media. The extensions connect your app to third-party anime streaming sites; only use sources you are legally permitted to access in your region. This project is not affiliated with Aniyomi, AniZen, Tachiyomi or the services it connects to.
 
-- Popular / Latest / Search browsing with filters (genre, status, year, season, type, …)
-- Anime details, episode list, optional filler/skip info
-- Multi-server video resolution (Sub/Dub, multiple quality variants)
-- Mirror list with automatic domain fallback
-- Auto-detects the live Anikoto/MegaPlay domain
+---
 
-## Release identity
+<div align="center">
 
-- **Anikoto:** package `com.centauri.anikoto`, displayed version `1.0`, internal code 16 (theme `baseVersionCode` 13 + module `versionCode` 3), Anikoto favicon icons in `src/en/anikoto/res/mipmap-*/ic_launcher.png`.
-- **Gotaku:** package `com.centauri.gotaku`, displayed version `1.0`, internal code 13, Gotaku icons in `src/en/gotaku/res/mipmap-*/ic_launcher.png`.
-- **Re:ANIME:** package `com.centauri.reanime`, displayed version `1.0`, internal code 22, Re:ANIME icons in `src/en/reanime/res/mipmap-*/ic_launcher.png`. Official domain mirrors come from https://reindex.to/.
-- **Repository icon:** `assets/repo-icon.png` (512×512), published as `icon/repo.png`, and advertised through `meta.icon` in `repo.json` and `index.json`. AniZen shows it in the extension repos list after a repo refresh.
-- Custom `packageName`/`versionName` live in each module's `src/en/<module>/build.gradle.kts`.
-- To ship an update: bump `versionCode` (internal update check) and `versionName` (what the app shows).
+✦ *Fewer stars, brighter sky.* ✦
 
-## Repository layout
-
-```
-src/en/anikoto            Anikoto extension (package com.centauri.anikoto)
-src/en/gotaku             Gotaku extension (package com.centauri.gotaku)
-src/en/reanime            Re:ANIME extension (package com.centauri.reanime)
-lib-multisrc/anikototheme Shared Anikoto scraper + settings
-lib/megaplayextractor     MegaPlay stream resolver (encrypted payload)
-lib/playlistutils         HLS/m3u8 helpers
-core, extensions-lib      Aniyomi/Keiyoushi source API shims
-compiler                  KSP source generator
-assets/repo-icon.png      Repository icon (published as icon/repo.png)
-scripts/publish.py        Builds the `repo` branch (index.min.json, repo.json, index.json, apk/, icon/)
-.github/workflows         CI: build -> sign -> publish `repo` branch
-```
-
-## Building
-
-The build needs the Android SDK, so it runs on GitHub Actions.
-
-- Every push to `main` builds `:src:en:anikoto:assembleRelease`, `:src:en:gotaku:assembleRelease`, and `:src:en:reanime:assembleRelease`, signs them with the repository signing key, and force-pushes the result to the `repo` branch.
-- Required repository secrets: `SIGNING_KEY` (base64 of `signingkey.jks`), `ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`.
-- Bump `versionCode` in the module's `build.gradle.kts` to ship an update (for Anikoto the effective version code is the theme's `baseVersionCode` + this number; Gotaku uses the module value directly).
-
-## Credits / license
-
-Scraper, theme and build scaffolding adapted from [yuzono/anime-extensions](https://github.com/yuzono/anime-extensions) (Apache-2.0). See `LICENSE`.
+</div>
