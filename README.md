@@ -58,7 +58,7 @@ lib/megaplayextractor     MegaPlay stream resolver (encrypted payload)
 lib/playlistutils         HLS/m3u8 helpers
 core, extensions-lib      Aniyomi/Keiyoushi source API shims
 compiler                  KSP source generator
-scripts/publish.py        Builds the `repo` branch (index.min.json, repo.json, apk/)
+scripts/publish.py        Builds the `repo` branch (index.min.json, repo.json, index.json, apk/, icon/)
 .github/workflows         CI: build -> sign -> publish `repo` branch
 ```
 
