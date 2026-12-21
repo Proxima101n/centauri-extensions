@@ -23,9 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_DIR = ROOT / "src" / "en" / "anikoto"
 
-REPO_NAME = os.environ.get("REPO_NAME", "Proxima101n/anikoto-extensions")
-REPO_TITLE = os.environ.get("REPO_TITLE", "Anikoto Extensions")
-REPO_SHORT = os.environ.get("REPO_SHORT", "Anikoto")
+REPO_NAME = os.environ.get("REPO_NAME", "Proxima101n/centauri-extensions")
+REPO_TITLE = os.environ.get("REPO_TITLE", "Centauri Extensions")
+REPO_SHORT = os.environ.get("REPO_SHORT", "Centauri")
 WEBSITE = f"https://github.com/{REPO_NAME}"
 
 

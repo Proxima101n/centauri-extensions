@@ -1,13 +1,13 @@
-# Anikoto Extensions
+# Centauri Extensions
 
-Self-hosted [Aniyomi](https://github.com/aniyomiorg/aniyomi) extension repository containing the **Anikoto** anime source, with in-app settings.
+Self-hosted [Aniyomi](https://github.com/aniyomiorg/aniyomi) extension repository by Proxima101n. Currently ships the **Anikoto** anime source, with in-app settings.
 
 ## Add the repository to Aniyomi
 
 In Aniyomi: **Settings → Browse → Extension repos → Add repo**, and enter:
 
 ```
-https://raw.githubusercontent.com/Proxima101n/anikoto-extensions/repo/index.min.json
+https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.min.json
 ```
 
 Then go to **Browse → Anime extensions** and install **Anikoto**.
@@ -15,7 +15,7 @@ Then go to **Browse → Anime extensions** and install **Anikoto**.
 Alternatively open this deeplink on your device:
 
 ```
-aniyomi://add-repo?url=https://raw.githubusercontent.com/Proxima101n/anikoto-extensions/repo/index.min.json
+aniyomi://add-repo?url=https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.min.json
 ```
 
 ## Extension settings

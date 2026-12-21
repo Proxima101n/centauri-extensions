@@ -51,8 +51,8 @@ jobs:
           ALIAS: ${{ secrets.ALIAS }}
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          REPO_TITLE: "Anikoto Extensions"
-          REPO_SHORT: "Anikoto"
+          REPO_TITLE: "Centauri Extensions"
+          REPO_SHORT: "Centauri"
         run: python3 scripts/publish.py
 
       - name: Clean up signing key
