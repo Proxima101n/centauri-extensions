@@ -9,6 +9,7 @@ store layout used by AniZen / recent Aniyomi builds:
     index.json       - modern extension store JSON (protocol-JSON shape)
     apk/<file>.apk   - the signed extensions
     icon/<pkg>.png   - extension icons
+    icon/repo.png    - repository icon (assets/repo-icon.png)
     index.html       - human friendly listing
 """
 
@@ -25,6 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "src"
+REPO_ICON_SRC = ROOT / "assets" / "repo-icon.png"
+REPO_ICON_NAME = "repo.png"
 
 REPO_NAME = os.environ.get("REPO_NAME", "Proxima101n/centauri-extensions")
 REPO_TITLE = os.environ.get("REPO_TITLE", "Centauri Extensions")
@@ -167,7 +170,36 @@ def modern_extension(info: dict, apk_name: str) -> dict:
     }
 
 
-def modern_store(extensions: list[dict], fingerprint: str) -> dict:
+def repo_meta_block(fingerprint: str, icon_url: str) -> dict:
+    return {
+        "name": REPO_TITLE,
+        "shortName": REPO_SHORT,
+        "website": WEBSITE,
+        "signingKeyFingerprint": fingerprint,
+        "icon": icon_url,
+    }
+
+
+def store_meta_block(fingerprint: str, icon_url: str) -> dict:
+    """Embedded repo metadata for AniZen's parser.
+
+    AniZen checks for a `meta` object before falling back to
+    NetworkExtensionStore, which lets it pick up the repo icon and resolve
+    baseUrl to the repo root. `signingKey` (not `signingKeyFingerprint`) is
+    deliberate: official Aniyomi's NetworkLegacyAnimeExtensionRepo requires
+    `signingKeyFingerprint`, so its probe fails and it falls through to
+    NetworkAnimeExtensionStore (which ignores the extra `meta` key).
+    """
+    return {
+        "name": REPO_TITLE,
+        "shortName": REPO_SHORT,
+        "website": WEBSITE,
+        "signingKey": fingerprint,
+        "icon": icon_url,
+    }
+
+
+def modern_store(extensions: list[dict], fingerprint: str, icon_url: str) -> dict:
     return {
         "name": REPO_TITLE,
         "badgeLabel": REPO_SHORT,
@@ -178,16 +210,21 @@ def modern_store(extensions: list[dict], fingerprint: str) -> dict:
         },
         "extensionList": {"extensions": extensions},
         "extensionListUrl": None,
+        "meta": store_meta_block(fingerprint, icon_url),
     }
 
 
 def main() -> None:
     modules = discover_extensions()
     fingerprint = signing_fingerprint()
+    if not REPO_ICON_SRC.exists():
+        sys.exit(f"Repository icon missing: {REPO_ICON_SRC.relative_to(ROOT)}")
+    icon_url = f"{RAW_BASE}/icon/{REPO_ICON_NAME}"
 
     staging = Path(tempfile.mkdtemp(prefix="repo-branch-"))
     (staging / "apk").mkdir(parents=True)
     (staging / "icon").mkdir(parents=True)
+    shutil.copy2(REPO_ICON_SRC, staging / "icon" / REPO_ICON_NAME)
 
     index = []
     modern_extensions = []
@@ -205,19 +242,14 @@ def main() -> None:
         json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
 
-    store = modern_store(modern_extensions, fingerprint)
+    store = modern_store(modern_extensions, fingerprint, icon_url)
     (staging / "index.json").write_text(
         json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     repo_meta = {
         "index_v2": f"{RAW_BASE}/index.json",
-        "meta": {
-            "name": REPO_TITLE,
-            "shortName": REPO_SHORT,
-            "website": WEBSITE,
-            "signingKeyFingerprint": fingerprint,
-        },
+        "meta": repo_meta_block(fingerprint, icon_url),
     }
     (staging / "repo.json").write_text(json.dumps(repo_meta, indent=2) + "\n", encoding="utf-8")
 
@@ -242,6 +274,7 @@ def main() -> None:
                     for entry in modules
                 ],
                 "fingerprint": fingerprint,
+                "repo_icon": icon_url,
                 "legacy_index": index,
             },
             indent=2,
