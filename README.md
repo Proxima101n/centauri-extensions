@@ -24,7 +24,7 @@
 3. Add a new repo with this link:
 
    ```
-   https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.json
+   https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.min.json
    ```
 
 4. Refresh the repo and install the extensions you want.
