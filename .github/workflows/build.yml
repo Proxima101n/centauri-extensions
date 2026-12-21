@@ -46,6 +46,7 @@ jobs:
           ./gradlew
           :src:en:anikoto:assembleRelease
           :src:en:gotaku:assembleRelease
+          :src:en:reanime:assembleRelease
           --no-configuration-cache
 
       - name: Publish repo branch
