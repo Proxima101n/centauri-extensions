@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build Anikoto & publish repo
+    name: Build extensions & publish repo
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -37,12 +37,16 @@ jobs:
           echo "$SIGNING_KEY" | base64 -d > signingkey.jks
           chmod 600 signingkey.jks
 
-      - name: Build Anikoto (release)
+      - name: Build extensions (release)
         env:
           ALIAS: ${{ secrets.ALIAS }}
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew :src:en:anikoto:assembleRelease --no-configuration-cache
+        run: >-
+          ./gradlew
+          :src:en:anikoto:assembleRelease
+          :src:en:gotaku:assembleRelease
+          --no-configuration-cache
 
       - name: Publish repo branch
         env:

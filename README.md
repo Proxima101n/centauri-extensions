@@ -1,6 +1,6 @@
 # Centauri Extensions
 
-Self-hosted [Aniyomi](https://github.com/aniyomiorg/aniyomi) extension repository by Proxima101n. Currently ships the **Anikoto** anime source, with in-app settings.
+Self-hosted [Aniyomi](https://github.com/aniyomiorg/aniyomi) extension repository by Proxima101n. Currently ships the **Anikoto** and **Gotaku** anime sources, with in-app settings.
 
 ## Add the repository to Aniyomi
 
@@ -10,7 +10,7 @@ In Aniyomi: **Settings → Browse → Extension repos → Add repo**, and enter:
 https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.min.json
 ```
 
-Then go to **Browse → Anime extensions** and install **Anikoto**.
+Then go to **Browse → Anime extensions** and install **Anikoto** or **Gotaku**.
 
 Alternatively open this deeplink on your device:
 
@@ -34,6 +34,19 @@ Inside Aniyomi: **Settings → Browse → Anikoto** (or the gear icon next to th
 
 Settings are stored per source and applied automatically to every episode.
 
+Inside Aniyomi: **Settings → Browse → Gotaku** (or the gear icon next to the source):
+
+| Setting | Description |
+|---|---|
+| Preferred Type For Latest | Sub / Dub / other preference for the Latest feed |
+| Preferred Title Language | Show titles in romaji / English / native |
+| Preferred Quality | Pick the preferred stream quality |
+| Preferred Server | Pick the preferred hoster |
+| Preferred Audio Type | Sub / Dub preference |
+| Exclude Audio Types | Hide specific audio types |
+| Use Download Servers | Prefer download servers when available |
+| Hide NSFW Entries | Hide NSFW entries from listings |
+
 ## Features
 
 - Popular / Latest / Search browsing with filters (genre, status, year, season, type, …)
@@ -44,15 +57,16 @@ Settings are stored per source and applied automatically to every episode.
 
 ## Release identity
 
-- **Package name:** `com.centauri.anikoto` (custom `packageName` in `src/en/anikoto/build.gradle.kts`)
-- **Displayed version:** `1.0` (custom `versionName`; the internal `code` still tracks upstream: theme `baseVersionCode` 13 + module `versionCode` 3 = 16)
-- **Icon:** Anikoto favicon, generated into `src/en/anikoto/res/mipmap-*/ic_launcher.png`
+- **Anikoto:** package `com.centauri.anikoto`, displayed version `1.0`, internal code 16 (theme `baseVersionCode` 13 + module `versionCode` 3), Anikoto favicon icons in `src/en/anikoto/res/mipmap-*/ic_launcher.png`.
+- **Gotaku:** package `com.centauri.gotaku`, displayed version `1.0`, internal code 13, Gotaku icons in `src/en/gotaku/res/mipmap-*/ic_launcher.png`.
+- Custom `packageName`/`versionName` live in each module's `src/en/<module>/build.gradle.kts`.
 - To ship an update: bump `versionCode` (internal update check) and `versionName` (what the app shows).
 
 ## Repository layout
 
 ```
-src/en/anikoto            Extension entry point (package com.centauri.anikoto)
+src/en/anikoto            Anikoto extension (package com.centauri.anikoto)
+src/en/gotaku             Gotaku extension (package com.centauri.gotaku)
 lib-multisrc/anikototheme Shared Anikoto scraper + settings
 lib/megaplayextractor     MegaPlay stream resolver (encrypted payload)
 lib/playlistutils         HLS/m3u8 helpers
@@ -66,9 +80,9 @@ scripts/publish.py        Builds the `repo` branch (index.min.json, repo.json, i
 
 The build needs the Android SDK, so it runs on GitHub Actions.
 
-- Every push to `main` builds `:src:en:anikoto:assembleRelease`, signs it with the repository signing key, and force-pushes the result to the `repo` branch.
+- Every push to `main` builds `:src:en:anikoto:assembleRelease` and `:src:en:gotaku:assembleRelease`, signs them with the repository signing key, and force-pushes the result to the `repo` branch.
 - Required repository secrets: `SIGNING_KEY` (base64 of `signingkey.jks`), `ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`.
-- Bump `versionCode` in `src/en/anikoto/build.gradle.kts` to ship an update (the effective version code is the theme's `baseVersionCode` + this number).
+- Bump `versionCode` in the module's `build.gradle.kts` to ship an update (for Anikoto the effective version code is the theme's `baseVersionCode` + this number; Gotaku uses the module value directly).
 
 ## Credits / license
 

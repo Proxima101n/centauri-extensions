@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the `repo` branch from the freshly built Anikoto APK.
+"""Build the `repo` branch from the freshly built extension APKs.
 
 Produces both the classic Aniyomi extension repository layout and the newer
 store layout used by AniZen / recent Aniyomi builds:
@@ -7,8 +7,8 @@ store layout used by AniZen / recent Aniyomi builds:
     index.min.json   - legacy extension catalogue (array of legacy entries)
     repo.json        - repo metadata + signing key fingerprint (+ index_v2)
     index.json       - modern extension store JSON (protocol-JSON shape)
-    apk/<file>.apk   - the signed extension
-    icon/<pkg>.png   - extension icon
+    apk/<file>.apk   - the signed extensions
+    icon/<pkg>.png   - extension icons
     index.html       - human friendly listing
 """
 
@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULE_DIR = ROOT / "src" / "en" / "anikoto"
+SRC_DIR = ROOT / "src"
 
 REPO_NAME = os.environ.get("REPO_NAME", "Proxima101n/centauri-extensions")
 REPO_TITLE = os.environ.get("REPO_TITLE", "Centauri Extensions")
@@ -45,19 +45,40 @@ def run(cmd: list[str], cwd: Path | None = None) -> str:
     return subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True).stdout
 
 
-def find_apk() -> Path:
-    candidates = sorted((MODULE_DIR / "build" / "outputs" / "apk" / "release").glob("*.apk"))
+def find_apk(module_dir: Path) -> Path:
+    candidates = sorted((module_dir / "build" / "outputs" / "apk" / "release").glob("*.apk"))
     if not candidates:
-        sys.exit("No release APK found under build/outputs/apk/release")
+        sys.exit(f"No release APK found for module {module_dir.relative_to(ROOT)}")
     return candidates[0]
 
 
-def find_icon() -> Path:
+def find_icon(module_dir: Path) -> Path:
     for density in ("xxxhdpi", "xxhdpi", "xhdpi", "hdpi", "mdpi"):
-        icon = MODULE_DIR / "res" / f"mipmap-{density}" / "ic_launcher.png"
+        icon = module_dir / "res" / f"mipmap-{density}" / "ic_launcher.png"
         if icon.exists():
             return icon
-    sys.exit("No launcher icon found under res/mipmap-*/ic_launcher.png")
+    sys.exit(f"No launcher icon found for module {module_dir.relative_to(ROOT)}")
+
+
+def discover_extensions() -> list[dict]:
+    extensions = []
+    for info_file in sorted(SRC_DIR.glob("*/*/build/keiyoushi-source-info.json")):
+        module_dir = info_file.parent.parent
+        info = json.loads(info_file.read_text(encoding="utf-8"))
+        apk = find_apk(module_dir)
+        icon = find_icon(module_dir)
+        extensions.append(
+            {
+                "module": f"{module_dir.parent.name}:{module_dir.name}",
+                "info": info,
+                "apk": apk,
+                "icon": icon,
+                "apk_name": apk.name.replace("-release.apk", ".apk"),
+            }
+        )
+    if not extensions:
+        sys.exit("No built extension metadata found under src/*/*/build/keiyoushi-source-info.json")
+    return extensions
 
 
 def signing_fingerprint() -> str:
@@ -112,7 +133,7 @@ def legacy_entry(info: dict, apk_name: str) -> dict:
     }
 
 
-def modern_store(info: dict, apk_name: str, fingerprint: str) -> dict:
+def modern_extension(info: dict, apk_name: str) -> dict:
     package = info["packageName"]
     proto_warning = int(info.get("contentWarning") or 0)
     sources = []
@@ -129,6 +150,25 @@ def modern_store(info: dict, apk_name: str, fingerprint: str) -> dict:
         sources.append(entry)
 
     return {
+        "name": info["name"],
+        "packageName": package,
+        "resources": {
+            "apkUrl": f"{RAW_BASE}/apk/{apk_name}",
+            "iconUrl": f"{RAW_BASE}/icon/{package}.png",
+        },
+        "extensionLib": info["extensionLib"],
+        "versionCode": info["versionCode"],
+        "versionName": info["versionName"],
+        "contentWarning": CONTENT_WARNING_NAMES.get(
+            proto_warning, "CONTENT_WARNING_UNSPECIFIED"
+        ),
+        "isTorrent": bool(info.get("isTorrent", False)),
+        "sources": sources,
+    }
+
+
+def modern_store(extensions: list[dict], fingerprint: str) -> dict:
+    return {
         "name": REPO_TITLE,
         "badgeLabel": REPO_SHORT,
         "signingKey": fingerprint,
@@ -136,50 +176,36 @@ def modern_store(info: dict, apk_name: str, fingerprint: str) -> dict:
             "website": WEBSITE,
             "discord": None,
         },
-        "extensionList": {
-            "extensions": [
-                {
-                    "name": info["name"],
-                    "packageName": package,
-                    "resources": {
-                        "apkUrl": f"{RAW_BASE}/apk/{apk_name}",
-                        "iconUrl": f"{RAW_BASE}/icon/{package}.png",
-                    },
-                    "extensionLib": info["extensionLib"],
-                    "versionCode": info["versionCode"],
-                    "versionName": info["versionName"],
-                    "contentWarning": CONTENT_WARNING_NAMES.get(
-                        proto_warning, "CONTENT_WARNING_UNSPECIFIED"
-                    ),
-                    "isTorrent": bool(info.get("isTorrent", False)),
-                    "sources": sources,
-                }
-            ]
-        },
+        "extensionList": {"extensions": extensions},
         "extensionListUrl": None,
     }
 
 
 def main() -> None:
-    info = json.loads((MODULE_DIR / "build" / "keiyoushi-source-info.json").read_text(encoding="utf-8"))
-    apk = find_apk()
-    icon = find_icon()
-    apk_name = apk.name.replace("-release.apk", ".apk")
+    modules = discover_extensions()
     fingerprint = signing_fingerprint()
-    package = info["packageName"]
 
     staging = Path(tempfile.mkdtemp(prefix="repo-branch-"))
     (staging / "apk").mkdir(parents=True)
     (staging / "icon").mkdir(parents=True)
-    shutil.copy2(apk, staging / "apk" / apk_name)
-    shutil.copy2(icon, staging / "icon" / f"{package}.png")
 
-    index = [legacy_entry(info, apk_name)]
+    index = []
+    modern_extensions = []
+    html_links = []
+    for entry in modules:
+        info = entry["info"]
+        apk_name = entry["apk_name"]
+        shutil.copy2(entry["apk"], staging / "apk" / apk_name)
+        shutil.copy2(entry["icon"], staging / "icon" / f"{info['packageName']}.png")
+        index.append(legacy_entry(info, apk_name))
+        modern_extensions.append(modern_extension(info, apk_name))
+        html_links.append(f'<a href="apk/{apk_name}">Aniyomi: {info["name"]}</a>')
+
     (staging / "index.min.json").write_text(
         json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
 
-    store = modern_store(info, apk_name, fingerprint)
+    store = modern_store(modern_extensions, fingerprint)
     (staging / "index.json").write_text(
         json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -197,19 +223,26 @@ def main() -> None:
 
     (staging / "index.html").write_text(
         "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>apks</title></head>\n<body><pre>\n"
-        f'<a href="apk/{apk_name}">Aniyomi: {info["name"]}</a>\n'
-        "</pre></body></html>\n",
+        + "\n".join(html_links)
+        + "\n</pre></body></html>\n",
         encoding="utf-8",
     )
 
     print(
         json.dumps(
             {
-                "apk": apk_name,
-                "icon": f"{package}.png",
+                "extensions": [
+                    {
+                        "module": entry["module"],
+                        "apk": entry["apk_name"],
+                        "package": entry["info"]["packageName"],
+                        "version": entry["info"]["versionName"],
+                        "code": entry["info"]["versionCode"],
+                    }
+                    for entry in modules
+                ],
                 "fingerprint": fingerprint,
                 "legacy_index": index,
-                "store": store,
             },
             indent=2,
         )
@@ -218,7 +251,11 @@ def main() -> None:
     git = ["git", "-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
     run(["git", "init", "-q", "-b", "repo"], cwd=staging)
     run(["git", "add", "-A"], cwd=staging)
-    run([*git, "commit", "-q", "-m", f"Publish {info['name']} v{info['versionName']} ({info['versionCode']})"], cwd=staging)
+    summary = ", ".join(
+        f"{entry['info']['name']} v{entry['info']['versionName']} ({entry['info']['versionCode']})"
+        for entry in modules
+    )
+    run([*git, "commit", "-q", "-m", f"Publish {summary}"], cwd=staging)
 
     token = os.environ.get("GH_TOKEN")
     if not token:
