@@ -12,10 +12,10 @@
 
 ## Why use?
 
-- **Hand-picked quality** — only extensions worth using.
-- **Self-hosted focus** — a preference for self-hosted sites.
-- **No clutter** — a short list, not 230+ extensions to scroll through.
-- **English and anime focused** — picked with English-speaking anime watchers in mind.
+- **Hand-picked quality:** only extensions worth using.
+- **Self-hosted focus:** a preference for self-hosted sites.
+- **No clutter:** a short list, not 230+ extensions to scroll through.
+- **English and anime focused:** picked with English-speaking anime watchers in mind.
 
 ## How to add this repo
 
