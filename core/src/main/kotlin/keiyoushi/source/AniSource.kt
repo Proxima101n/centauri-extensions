@@ -185,11 +185,10 @@ abstract class AniSource : AniSourceBase() {
 
     final override fun servesStreams(): Boolean = streamInterceptors.isNotEmpty()
 
-    private fun proxyBase(): HttpUrl = if (AppFeatures.animiruHttpServer) {
-        "${ProxyUrl.ANIMIRU_PLACEHOLDER}/".toHttpUrl()
-    } else {
-        "http://127.0.0.1:${SelfProxy.ensureStarted()}/".toHttpUrl()
-    }
+    // Always use the bundled loopback proxy instead of the app's localhost placeholder.
+    // AniZen's download client enables DNS over HTTPS, which rejects "localhost" as a private
+    // host; numeric loopback addresses bypass DNS lookup entirely.
+    private fun proxyBase(): HttpUrl = "http://127.0.0.1:${SelfProxy.ensureStarted()}/".toHttpUrl()
 
     private fun proxied(url: String, base: Lazy<HttpUrl>): String {
         val httpUrl = url.toHttpUrlOrNull() ?: return url

@@ -6,8 +6,8 @@ plugins {
 
 yuzono {
     name = "Gotaku"
-    versionCode = 13
-    versionName = "1.0"
+    versionCode = 14
+    versionName = "1.0.1"
     packageName = "com.centauri.gotaku"
     contentWarning = ContentWarning.MIXED
     libVersion = "16"

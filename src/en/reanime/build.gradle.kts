@@ -6,8 +6,8 @@ plugins {
 
 yuzono {
     name = "Re:ANIME"
-    versionCode = 22
-    versionName = "1.0"
+    versionCode = 23
+    versionName = "1.0.1"
     packageName = "com.centauri.reanime"
     contentWarning = ContentWarning.MIXED
     libVersion = "16"
