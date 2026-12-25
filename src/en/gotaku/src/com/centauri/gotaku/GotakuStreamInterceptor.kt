@@ -170,7 +170,13 @@ class GotakuStreamInterceptor(
         val req = request.newBuilder().apply {
             if (rangeStart > 0) header("Range", "bytes=$rangeStart-")
         }.build()
-        return executeWithFallback(req, headers, state?.cdnHosts ?: emptyList())
+        val response = executeWithFallback(req, headers, state?.cdnHosts ?: emptyList())
+        if (!response.isSuccessful) return response
+        val contentLength = response.body.contentLength()
+        return response.newBuilder()
+            .header("Content-Type", SEGMENT_TYPE.toString())
+            .body(response.body.source().asResponseBody(SEGMENT_TYPE, contentLength))
+            .build()
     }
 
     // ============================= Manifests ==============================
@@ -362,14 +368,21 @@ class GotakuStreamInterceptor(
                 }
             }
 
+            val contentLength = response.body.contentLength()
             val body = if (isPlaintext) {
-                response.body
+                source.asResponseBody(SEGMENT_TYPE, contentLength)
             } else {
                 SegmentSource(source, key, request.url.toString(), state.segmentBytes, actualStart, counterFullPath ?: true)
                     .buffer()
-                    .asResponseBody(response.body.contentType() ?: SEGMENT_TYPE, response.body.contentLength())
+                    .asResponseBody(SEGMENT_TYPE, contentLength)
             }
-            return response.newBuilder().body(body).build()
+            // Segments use random decoy extensions and content types (.json, .html, images, fonts).
+            // They are decrypted MPEG-TS after handling, and AniZen's downloader rejects segments
+            // served as application/json or text/html as corrupt/captive-portal responses.
+            return response.newBuilder()
+                .header("Content-Type", SEGMENT_TYPE.toString())
+                .body(body)
+                .build()
         } catch (e: Exception) {
             response.close()
             throw e
