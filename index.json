@@ -1,0 +1,101 @@
+{
+  "name": "Centauri Extensions",
+  "badgeLabel": "Centauri",
+  "signingKey": "54366b9bdcabdc9295e650cbd2a02ba840730574fc9ecdd75f6ec5af4117e439",
+  "contact": {
+    "website": "https://github.com/Proxima101n/centauri-extensions",
+    "discord": null
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "Anikoto",
+        "packageName": "com.centauri.anikoto",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/apk/aniyomi-en.anikoto-v1.0.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/icon/com.centauri.anikoto.png"
+        },
+        "extensionLib": "16",
+        "versionCode": 17,
+        "versionName": "1.0.1",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "isTorrent": false,
+        "sources": [
+          {
+            "id": 4697393375201558791,
+            "name": "Anikoto",
+            "language": "en",
+            "homeUrl": "https://anikototv.bz",
+            "mirrorUrls": [
+              "https://anikototv.bz",
+              "https://anikoto.cz",
+              "https://anikoto.me",
+              "https://anikoto.net",
+              "https://anikototv.se"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Gotaku",
+        "packageName": "com.centauri.gotaku",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/apk/aniyomi-en.gotaku-v1.0.2.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/icon/com.centauri.gotaku.png"
+        },
+        "extensionLib": "16",
+        "versionCode": 15,
+        "versionName": "1.0.2",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "isTorrent": false,
+        "sources": [
+          {
+            "id": 5194074774836006982,
+            "name": "Gotaku",
+            "language": "en",
+            "homeUrl": "https://gotaku.to",
+            "mirrorUrls": [
+              "https://gotaku.to",
+              "https://gotaku.ch",
+              "https://gotaku.li"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Re:ANIME",
+        "packageName": "com.centauri.reanime",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/apk/aniyomi-en.reanime-v1.0.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/icon/com.centauri.reanime.png"
+        },
+        "extensionLib": "16",
+        "versionCode": 23,
+        "versionName": "1.0.1",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "isTorrent": false,
+        "sources": [
+          {
+            "id": 7105156973687362431,
+            "name": "Re:ANIME",
+            "language": "en",
+            "homeUrl": "https://reanime.cz",
+            "mirrorUrls": [
+              "https://reanime.cz",
+              "https://reanime.bz",
+              "https://reanime.wtf"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "extensionListUrl": null,
+  "meta": {
+    "name": "Centauri Extensions",
+    "shortName": "Centauri",
+    "website": "https://github.com/Proxima101n/centauri-extensions",
+    "signingKey": "54366b9bdcabdc9295e650cbd2a02ba840730574fc9ecdd75f6ec5af4117e439",
+    "icon": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/icon/repo.png"
+  }
+}

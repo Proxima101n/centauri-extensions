@@ -1,0 +1,10 @@
+{
+  "index_v2": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/index.json",
+  "meta": {
+    "name": "Centauri Extensions",
+    "shortName": "Centauri",
+    "website": "https://github.com/Proxima101n/centauri-extensions",
+    "signingKeyFingerprint": "54366b9bdcabdc9295e650cbd2a02ba840730574fc9ecdd75f6ec5af4117e439",
+    "icon": "https://raw.githubusercontent.com/Proxima101n/centauri-extensions/repo/icon/repo.png"
+  }
+}
